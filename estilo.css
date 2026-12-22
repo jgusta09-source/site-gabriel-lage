@@ -238,6 +238,16 @@ footer a { color: var(--amarelo); }
 .cta-final .sub { margin: 0 auto 26px; }
 .cta-final .botoes { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 
+/* Política de privacidade */
+.politica h2 { font-size: 24px; margin: 40px 0 12px; }
+.politica h3 { font-size: 19px; margin: 22px 0 6px; }
+.politica .atualizacao { color: #555; font-size: 16px; margin-bottom: 26px; }
+.politica ul:not(.checks) { padding-left: 24px; margin-bottom: 16px; }
+.politica ul:not(.checks) li { margin-bottom: 8px; }
+.politica .checks { margin-bottom: 16px; }
+.politica a { color: var(--azul); font-weight: 600; }
+footer .links-rodape { display: flex; gap: 18px; flex-wrap: wrap; }
+
 /* Lista de espera */
 .form-card { background: #fff; border-radius: 16px; padding: 34px 30px; box-shadow: 0 10px 30px rgba(0,0,0,.12); border-top: 8px solid var(--amarelo); max-width: 520px; width: 100%; margin-left: auto; }
 .form-card h2 { font-size: 26px; margin-bottom: 6px; }
@@ -266,3 +276,4 @@ footer a { color: var(--amarelo); }
   .form-card { margin: 0 auto; padding: 26px 20px; }
   .bloco { padding: 54px 0; }
 }
+.campo-oculto { position: absolute; left: -9999px; }

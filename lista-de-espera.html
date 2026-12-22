@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<script src="menu.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -15,9 +16,9 @@
 <header>
   <div class="container nav">
     <a class="marca" href="index.html" aria-label="Gabriel Lage - início"><b aria-hidden="true">GL</b><span>Gabriel Lage<small>Engenheiro Agrônomo</small></span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="const m=document.getElementById('menu');m.classList.toggle('aberto');this.setAttribute('aria-expanded',m.classList.contains('aberto'))">☰ Menu</button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Menu</button>
     <nav aria-label="Menu principal">
-      <ul id="menu" onclick="if(event.target.tagName==='A'){this.classList.remove('aberto')}">
+      <ul id="menu">
         <li><a href="index.html#sobre">Sobre</a></li>
         <li><a href="curso.html">Curso</a></li>
         <li><a href="mentoria.html">Mentoria</a></li>
@@ -61,11 +62,11 @@
         <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
       </div>
       <!-- Campo escondido contra robôs: pessoas não veem nem preenchem -->
-      <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="campo-oculto">
       <input type="hidden" name="produto" value="Mentoria Banana 360">
       <button class="btn btn-azul" type="submit">Entrar na lista de espera</button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
-      <p class="aviso">Ao enviar, você concorda em receber contato do Gabriel Lage sobre a mentoria.</p>
+      <p class="aviso">Ao enviar, você concorda em receber contato do Gabriel Lage sobre a mentoria. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
     </form>
   </div>
 </section>
@@ -76,55 +77,11 @@
   <div class="container">
     <span class="assinatura">Gabriel Lage</span>
     <span>© 2026 Gabriel Lage — Consultor em bananicultura desde 2007, hoje pela MusaTec</span>
-    <a href="index.html">Voltar ao início ↑</a>
+    <span class="links-rodape"><a href="privacidade.html">Política de Privacidade</a><a href="index.html">Voltar ao início ↑</a></span>
   </div>
 </footer>
 
-<script>
-  // Endereço do "App da Web" do Google Apps Script que grava na planilha.
-  // Veja o passo a passo no arquivo COMO-LIGAR-A-PLANILHA.txt e cole o endereço aqui.
-  const URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbzZ2VvdDsiYtP2jnQGnRXp-qVjxd5Zcn4BAxM6AhwTnmZ9ALJ3oNQf2lmKH7L5cBPId/exec';
-
-  const form = document.getElementById('form-espera');
-  const msg = document.getElementById('msg');
-  const botao = form.querySelector('button');
-
-  function mostrar(tipo, texto) {
-    msg.className = 'msg ' + tipo;
-    msg.textContent = texto;
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const dados = new FormData(form);
-    const nome = dados.get('nome').trim();
-    const celular = dados.get('celular').trim();
-    const email = dados.get('email').trim();
-
-    if (!nome || !celular || !email) return mostrar('erro', 'Preencha nome, celular e e-mail.');
-    if (celular.replace(/\D/g, '').length < 10) return mostrar('erro', 'Digite o celular com DDD.');
-    if (!form.email.checkValidity()) return mostrar('erro', 'Confira o e-mail digitado.');
-    if (dados.get('site')) return mostrar('ok', 'Pronto! Você está na lista de espera.');
-    if (!URL_PLANILHA) return mostrar('erro', 'O formulário ainda não está ligado à planilha. Fale com o Gabriel pelo WhatsApp.');
-
-    botao.disabled = true;
-    botao.textContent = 'Enviando...';
-    try {
-      await fetch(URL_PLANILHA, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new URLSearchParams({ nome, celular, email, produto: dados.get('produto') })
-      });
-      form.reset();
-      mostrar('ok', 'Pronto, ' + nome.split(' ')[0] + '! Você está na lista de espera. Vamos te avisar pelo celular ou e-mail.');
-    } catch (err) {
-      mostrar('erro', 'Não foi possível enviar agora. Verifique sua internet e tente de novo.');
-    } finally {
-      botao.disabled = false;
-      botao.textContent = 'Entrar na lista de espera';
-    }
-  });
-</script>
+<script src="espera.js"></script>
 
 </body>
 </html>

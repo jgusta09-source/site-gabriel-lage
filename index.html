@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<script src="menu.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -15,9 +16,9 @@
 <header>
   <div class="container nav">
     <a class="marca" href="#inicio" aria-label="Gabriel Lage - início"><b aria-hidden="true">GL</b><span>Gabriel Lage<small>Engenheiro Agrônomo</small></span></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="const m=document.getElementById('menu');m.classList.toggle('aberto');this.setAttribute('aria-expanded',m.classList.contains('aberto'))">☰ Menu</button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Menu</button>
     <nav aria-label="Menu principal">
-      <ul id="menu" onclick="if(event.target.tagName==='A'){this.classList.remove('aberto')}">
+      <ul id="menu">
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#formacao">Formação</a></li>
         <li><a href="#atuacao">Atuação</a></li>
@@ -253,7 +254,7 @@
   <div class="container">
     <span class="assinatura">Gabriel Lage</span>
     <span>© 2026 Gabriel Lage — Consultor em bananicultura desde 2007, hoje pela MusaTec</span>
-    <a href="#inicio">Voltar ao topo ↑</a>
+    <span class="links-rodape"><a href="privacidade.html">Política de Privacidade</a><a href="#inicio">Voltar ao topo ↑</a></span>
   </div>
 </footer>
 
